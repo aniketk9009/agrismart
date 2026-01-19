@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>स्मार्ट शेती - डेटा विश्लेषण</title>
+  <link rel="stylesheet" href="data.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>📊 सेन्सर डेटा व विश्लेषण</h1>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Soil Moisture -->
+    <section class="card">
+      <h2>🌱 मातीतील आर्द्रता पातळी</h2>
+      <canvas id="soilChart" width="400" height="200"></canvas>
+    </section>
+
+    <!-- Temperature & Humidity -->
+    <section class="card">
+      <h2>🌡️ तापमान व आर्द्रता</h2>
+      <canvas id="tempHumChart" width="400" height="200"></canvas>
+    </section>
+
+    <!-- Logs -->
+    <section class="card">
+      <h2>📒 डेटा नोंदी व निरीक्षणे</h2>
+      <ul>
+        <li>ऐतिहासिक डेटा डेटाबेसमध्ये संग्रहित</li>
+        <li>साप्ताहिक पिकांच्या स्थितीचे विश्लेषण</li>
+        <li>पाणीपुरवठा व पर्यावरण स्थितीसाठी सूचना</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© २०२५ स्मार्ट शेती प्रोजेक्ट | विकसित: आमची टीम</p>
+  </footer>
+
+  <!-- Charts -->
+  <script>
+    // मातीतील आर्द्रता Chart
+    const ctxSoil = document.getElementById('soilChart').getContext('2d');
+    const soilChart = new Chart(ctxSoil, {
+      type: 'line',
+      data: {
+        labels: ['सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'],
+        datasets: [{
+          label: 'आर्द्रता (%)',
+          data: [35, 42, 40, 48, 55, 60, 58],
+          borderColor: 'rgba(46, 139, 87, 1)',
+          backgroundColor: 'rgba(46, 139, 87, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' },
+          title: { display: true, text: 'साप्ताहिक मातीतील आर्द्रता पातळी' }
+        }
+      }
+    });
+
+    // तापमान व आर्द्रता Chart
+    const ctxTempHum = document.getElementById('tempHumChart').getContext('2d');
+    const tempHumChart = new Chart(ctxTempHum, {
+      type: 'bar',
+      data: {
+        labels: ['सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'],
+        datasets: [
+          {
+            label: 'तापमान (°C)',
+            data: [24, 26, 27, 28, 27, 25, 24],
+            backgroundColor: 'rgba(255, 99, 132, 0.6)'
+          },
+          {
+            label: 'हवेतील आर्द्रता (%)',
+            data: [62, 64, 60, 66, 63, 61, 59],
+            backgroundColor: 'rgba(54, 162, 235, 0.6)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' },
+          title: { display: true, text: 'साप्ताहिक तापमान व हवेतील आर्द्रता' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

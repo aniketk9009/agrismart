@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriSmart | प्रगत शेती उपाय</title>
+   <link rel="stylesheet" href="api.css">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .hero-gradient {
+      background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+    }
+    .bg-primary { background-color: #4F6F52; }
+    .text-primary { color: #4F6F52; }
+    .bg-accent { background-color: #FFD95A; }
+    .text-dark { color: #1F2937; }
+    .hover\:bg-dark:hover { background-color: #1F2937; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- नेव्हिगेशन -->
+  <nav class="bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a1171d22-e89f-4933-9d28-fb08655161bd.png"
+                 alt="AgriSmart लोगो" class="h-10">
+          </div>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <a href="home.html" class="border-primary text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">मुख्यपृष्ठ</a>
+            <a href="solution.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">उपाय</a>
+            <a href="technology.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">माहिती</a>
+            <a href="data.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">माहिती व आकडेवारी</a>
+          </div>
+        </div>
+        <!-- Replace the old Get Started button -->
+<div class="hidden sm:ml-6 sm:flex sm:items-center">
+  <button 
+    class="bg-primary hover:bg-dark text-white px-4 py-2 rounded-md text-sm font-medium"
+    onclick="startAIMode()"
+  >
+    महत्त्वाचे शेतकरी लिंक
+  </button>
+</div>
+
+<script>
+  function startAIMode() {
+    // Redirect to ai.html
+    window.location.href = "ai.html";
+  }
+</script>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- हिरो -->
+  <div class="relative">
+    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8dd158cc-dcf0-4c75-bc91-207f0f1619de.png"
+         alt="शेतीचे एरियल दृश्य" class="w-full h-96 object-cover">
+    <div class="absolute inset-0 hero-gradient flex items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">स्मार्ट शेतीने तुमच्या शेताचा कायापालट करा</h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-2xl">IoT, कृत्रिम बुद्धिमत्ता आणि वास्तविक-वेळ आकडेवारी विश्लेषणाचा वापर करून उत्पादन वाढवा आणि संसाधनांची बचत करा.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- डेटा डॅशबोर्ड -->
+  <section id="data" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-dark">वास्तविक-वेळ शेत डेटा डॅशबोर्ड</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto mt-4">आमच्या सोप्या डॅशबोर्डद्वारे तुमच्या शेताची कार्यक्षमता मोजा आणि विश्लेषण करा.</p>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6 mb-12">
+        <!-- KPI tiles -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-gray-600">मातीतील आर्द्रता</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800" id="soil-status">उत्तम</span>
+            </div>
+            <div class="flex items-end">
+              <div class="text-3xl font-bold text-dark mr-2" id="soil-value">--%</div>
+              <div class="text-green-500 text-sm mb-1" id="soil-delta">+0%</div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2">
+              <div id="soil-bar" class="h-full bg-green-500 rounded-full" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-gray-600">तापमान</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-yellow-100 text-yellow-800" id="temp-status">सूचना</span>
+            </div>
+            <div class="flex items-end">
+              <div class="text-3xl font-bold text-dark mr-2" id="temp-value">--°C</div>
+              <div class="text-red-500 text-sm mb-1" id="temp-delta">+0°C</div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2">
+              <div id="temp-bar" class="h-full bg-yellow-500 rounded-full" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-lg">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-gray-600">पोषकतत्व पातळी</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800" id="nutrient-status">चांगले</span>
+            </div>
+            <div class="flex items-end">
+              <div class="text-3xl font-bold text-dark mr-2" id="nutrient-value">--</div>
+              <div class="text-gray-500 text-sm mb-1">pH</div>
+            </div>
+            <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2">
+              <div id="nutrient-bar" class="h-full bg-blue-500 rounded-full" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Growth Chart -->
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <h4 class="font-medium text-gray-700 mb-4">वाढ प्रगती (शेवटचे 30 दिवस)</h4>
+          <canvas id="growthChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+<div>
+   <!-- AI Farming माहिती -->
+    <section class="card mb-10">
+      <h2 class="text-xl font-bold mb-4">AI Farming मुख्य उपयोग</h2>
+      <ul class="list-disc pl-5 space-y-2 text-gray-700">
+        <li><strong>प्रिसिजन फार्मिंग:</strong> AI सेन्सर्स माती, पोषकतत्व व हवामान तपासतात आणि पाणी, खत व कीटकनाशके अचूक वापरतात.</li>
+        <li><strong>पिक अंदाज व भविष्यवाणी:</strong> AI मॉडेल्स हवामान व ऐतिहासिक डेटा वापरून उत्पादन अंदाज सांगतात.</li>
+        <li><strong>ड्रोन व उपग्रह निरीक्षण:</strong> AI ड्रोन/सॅटेलाईट फोटोंचा वापर करून शेताचे निरीक्षण करते.</li>
+        <li><strong>स्वयंचलित यंत्रे:</strong> रोबोट्स AI वापरून पेरणी, निंदण व कापणी करतात.</li>
+        <li><strong>बाजार व किंमत अंदाज:</strong> AI मागणी व ट्रेंड पाहून भाव अंदाज देतो.</li>
+      </ul>
+    </section>
+  <footer class="bg-gray-900 text-white"> 
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+       <div class="grid grid-cols-1 md:grid-cols-4 gap-12"> <div> 
+  <p class="text-gray-400">शाश्वत भविष्यासाठी बुद्धिमान शेती तंत्रज्ञानाद्वारे शेतकऱ्यांना सक्षम बनवत आहोत.</p> 
+</div> 
+<div> <h3 class="text-lg font-semibold mb-6">उपाय</h3> 
+  <ul class="space-y-3">
+    <li><a href="precision.html" class="text-gray-400 hover:text-white">प्रिसिजन फार्मिंग</a></li> 
+    <li><a href="livestock.html" class="text-gray-400 hover:text-white">पशुधन निरीक्षण</a></li> 
+<p>© २०२५ स्मार्ट शेती प्रोजेक्ट | विकसित: आमची टीम</p>
+</ul></div>
+
+  <!-- JS -->
+  <script>
+    function getRandom(min, max) {
+      return (Math.random() * (max - min) + min).toFixed(1);
+    }
+
+    function updateKPIs() {
+      // Soil
+      let soil = getRandom(40, 90);
+      document.getElementById("soil-value").innerText = soil + "%";
+      document.getElementById("soil-bar").style.width = soil + "%";
+      document.getElementById("soil-delta").innerText = (soil - 50).toFixed(1) + "%";
+
+      // Temperature
+      let temp = getRandom(15, 40);
+      document.getElementById("temp-value").innerText = temp + "°C";
+
+      // बरोबर formula (0-50°C => 0-100%)
+      let tempPercent = (temp / 50) * 100;
+      document.getElementById("temp-bar").style.width = tempPercent + "%";
+
+      document.getElementById("temp-delta").innerText = (temp - 25).toFixed(1) + "°C";
+
+      if (temp < 20) {
+        document.getElementById("temp-status").innerText = "थंड";
+        document.getElementById("temp-status").className = "text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800";
+      } else if (temp <= 32) {
+        document.getElementById("temp-status").innerText = "उत्तम";
+        document.getElementById("temp-status").className = "text-xs px-2 py-1 rounded-full bg-green-100 text-green-800";
+      } else {
+        document.getElementById("temp-status").innerText = "सूचना";
+        document.getElementById("temp-status").className = "text-xs px-2 py-1 rounded-full bg-red-100 text-red-800";
+      }
+
+      // Nutrients
+      let ph = getRandom(5.5, 8.0);
+      document.getElementById("nutrient-value").innerText = ph;
+      document.getElementById("nutrient-bar").style.width = ((ph - 4) * 20) + "%";
+    }
+
+    updateKPIs();
+    setInterval(updateKPIs, 5000);
+
+    // Chart
+    const ctx = document.getElementById("growthChart").getContext("2d");
+    const growthChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["आठवडा 1", "आठवडा 2", "आठवडा 3", "आठवडा 4"],
+        datasets: [{
+          label: "पिक वाढ (%)",
+          data: [20, 45, 60, 90],
+          borderColor: "#4F6F52",
+          backgroundColor: "rgba(79,111,82,0.2)",
+          fill: true,
+          tension: 0.3,
+          pointRadius: 5,
+          pointBackgroundColor: "#4F6F52"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 120, ticks: { stepSize: 20 } }
+        }
+      }
+    });
+
+    setInterval(() => {
+      growthChart.data.datasets[0].data = [
+        getRandom(10, 40),
+        getRandom(40, 70),
+        getRandom(60, 90),
+        getRandom(80, 120)
+      ];
+      growthChart.update();
+    }, 5000);
+  </script>
+</body>
+</html>

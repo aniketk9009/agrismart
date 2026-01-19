@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Agriculture - API Documentation</title>
+  <link rel="stylesheet" href="api.css">
+</head>
+<body>
+  <header>
+    <h1>🔗 Smart Agriculture API</h1>
+    <p>Access sensor data and control smart devices using our API</p>
+  </header>
+
+  <main>
+    <section class="api-section">
+      <h2>1. Get Sensor Data</h2>
+      <p><strong>Endpoint:</strong> <code>/api/sensors</code></p>
+      <p><strong>Method:</strong> GET</p>
+      <p><strong>Response:</strong></p>
+      <pre>
+{
+  "temperature": "28°C",
+  "humidity": "65%",
+  "soil_moisture": "45%"
+}
+      </pre>
+    </section>
+
+    <section class="api-section">
+      <h2>2. Trigger Irrigation</h2>
+      <p><strong>Endpoint:</strong> <code>/api/irrigation</code></p>
+      <p><strong>Method:</strong> POST</p>
+      <p><strong>Request Body:</strong></p>
+      <pre>
+{
+  "zone": 1,
+  "duration": 10
+}
+      </pre>
+      <p><strong>Response:</strong></p>
+      <pre>
+{
+  "status": "success",
+  "message": "Irrigation started for Zone 1"
+}
+      </pre>
+    </section>
+
+    <section class="api-section">
+      <h2>3. Get Crop Health Status</h2>
+      <p><strong>Endpoint:</strong> <code>/api/crop-health</code></p>
+      <p><strong>Method:</strong> GET</p>
+      <p><strong>Response:</strong></p>
+      <pre>
+{
+  "crop": "Wheat",
+  "health": "Good",
+  "recommendation": "No action needed"
+}
+      </pre>
+    </section>
+
+    <section class="api-section">
+      <h2>4. Authentication</h2>
+      <p>All API requests require an API key in the header:</p>
+      <pre>
+Authorization: Bearer YOUR_API_KEY
+      </pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Smart Agriculture Project | Developed by Team</p>
+  </footer>
+</body>
+</html>

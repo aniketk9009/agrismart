@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Demo - Smart Agriculture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <header class="bg-green-700 text-white p-6 text-center">
+    <h1 class="text-3xl font-bold">Book a Demo</h1>
+    <p class="mt-2">Experience Smart Agriculture solutions in action</p>
+  </header>
+
+  <main class="max-w-2xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-semibold mb-6">Fill Your Details</h2>
+    
+    <form action="#" method="POST" class="space-y-4">
+      <div>
+        <label for="name" class="block font-medium mb-1">Full Name</label>
+        <input type="text" id="name" name="name" required class="w-full border border-gray-300 p-2 rounded-md">
+      </div>
+      
+      <div>
+        <label for="email" class="block font-medium mb-1">Email Address</label>
+        <input type="email" id="email" name="email" required class="w-full border border-gray-300 p-2 rounded-md">
+      </div>
+      
+      <div>
+        <label for="phone" class="block font-medium mb-1">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required class="w-full border border-gray-300 p-2 rounded-md">
+      </div>
+      
+      <div>
+        <label for="demoDate" class="block font-medium mb-1">Preferred Demo Date</label>
+        <input type="date" id="demoDate" name="demoDate" required class="w-full border border-gray-300 p-2 rounded-md">
+      </div>
+      
+      <div>
+        <label for="message" class="block font-medium mb-1">Additional Message</label>
+        <textarea id="message" name="message" rows="4" class="w-full border border-gray-300 p-2 rounded-md" placeholder="Any special requirements..."></textarea>
+      </div>
+
+      <button type="submit" class="w-full bg-green-700 text-white py-3 rounded-md font-semibold hover:bg-green-800 transition">
+        Submit Booking
+      </button>
+    </form>
+  </main>
+
+  <footer class="text-center mt-10 p-4 bg-gray-200">
+    <p>© 2025 Smart Agriculture Project | Developed by Team</p>
+  </footer>
+
+</body>
+</html>
