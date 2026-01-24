@@ -2,15 +2,54 @@
   --primary:#4F6F52;
   --dark:#3A4D39;
   --accent:#ECE3CE;
-}
-*{box-sizing:border-box}
-.hero-gradient{
-  background: linear-gradient(135deg, rgba(79, 111, 82, 0.9) 0%, rgba(58, 77, 57, 0.95) 100%);
-}
-.data-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
-.crop-cycle{ stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: dash 2s linear forwards;}
-@keyframes dash { to { stroke-dashoffset: 0; } }
 
-/* small tweaks for our charts & progress bars */
-#growthChart { background: #fff; border-radius: 8px; padding: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.03); }
-[data-crop-btn-active] { border: 1px solid var(--primary) !important; background: rgba(79,111,82,0.06) !important; color: var(--primary) !important; }
+  /* extra helpers */
+  --radius: 10px;
+  --transition: all 0.3s ease;
+}
+
+/* global */
+*{
+  box-sizing:border-box;
+  transition: var(--transition);
+}
+
+/* hero section */
+.hero-gradient{
+  background: linear-gradient(
+    135deg,
+    rgba(79, 111, 82, 0.92) 0%,
+    rgba(58, 77, 57, 0.98) 100%
+  );
+}
+
+/* cards */
+.data-card{
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.data-card:hover{
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+}
+
+/* svg animation */
+.crop-cycle{
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: dash 2s ease-out forwards;
+}
+
+@keyframes dash{
+  to{
+    stroke-dashoffset: 0;
+  }
+}
+
+/* chart box */
+#growthChart{
+  background:#fff;
+  border-radius: var(--radius);
+  padding:10px;
+  box-shadow: 0 6px 14px rgb
